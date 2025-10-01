@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSCAN | AI-Powered Fake News Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Authentication Section -->
+    <section id="authSection">
+        <canvas id="particles"></canvas>
+        
+        <!-- Login Container -->
+        <div class="auth-container" id="loginContainer">
+            <div class="logo">
+                <!-- Replace with your logo -->
+                <img src="logo.png" alt="TRUSCAN Logo" class="logo-image">
+                <h1>TRUSCAN</h1>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="input-box">
+                    <input type="email" id="loginEmail" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="loginPassword" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                <p class="switch-text">Don't have an account? 
+                    <a href="#" onclick="showSignup()">Sign up</a>
+                </p>
+                <p class="error-text" id="loginError"></p>
+            </form>
+
+            <!-- Google Login Button -->
+            <button id="googleLoginBtn" class="google-btn">
+                <img src="https://img.icons8.com/color/24/google-logo.png" alt="Google"/>
+                Continue with Google
+            </button>
+
+            <!-- Demo Login Button (Remove in production) -->
+            <button id="demoLoginBtn" class="demo-btn">
+                <i class="fas fa-rocket"></i>
+                Try Demo Version
+            </button>
+        </div>
+
+        <!-- Signup Container -->
+        <div class="auth-container" id="signupContainer" style="display:none;">
+            <div class="logo">
+                <img src="logo.png" alt="TRUSCAN Logo" class="logo-image">
+                <h1>TRUSCAN</h1>
+            </div>
+            <form id="signupForm" class="auth-form">
+                <h2>Create Account</h2>
+                <div class="input-box">
+                    <input type="text" id="firstName" required>
+                    <label>First Name</label>
+                </div>
+                <div class="input-box">
+                    <input type="text" id="lastName" required>
+                    <label>Last Name</label>
+                </div>
+                <div class="input-box">
+                    <input type="email" id="signupEmail" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="signupPassword" required>
+                    <label>Password</label>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="confirmPassword" required>
+                    <label>Confirm Password</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                <p class="switch-text">Already have an account? 
+                    <a href="#" onclick="showLogin()">Sign in</a>
+                </p>
+                <p class="error-text" id="signupError"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <img src="logo.png" alt="TRUSCAN Logo" class="logo-image">
+                        <h1>TRUSCAN</h1>
+                    </div>
+                    <div class="nav-links">
+                        <a href="#" class="active">Dashboard</a>
+                        <a href="#">History</a>
+                        <a href="#">Resources</a>
+                        <a href="#">About</a>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-outline" id="notificationsBtn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <button class="btn btn-primary" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Verify Information with Confidence</h2>
+                    <p>TRUSCAN's advanced AI-powered tools help you detect fake news, verify sources, and get accurate summaries of news articles in multiple languages.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">Articles Verified</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Accuracy Rate</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Languages Supported</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="dashboard">
+                <!-- Main Features Column -->
+                <div class="main-features">
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <div class="action-card">
+                            <i class="fas fa-link"></i>
+                            <span>Check URL</span>
+                        </div>
+                        <div class="action-card">
+                            <i class="fas fa-font"></i>
+                            <span>Analyze Text</span>
+                        </div>
+                        <div class="action-card">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Verify Message</span>
+                        </div>
+                        <div class="action-card">
+                            <i class="fas fa-search"></i>
+                            <span>Trace Source</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Fact-Checking Tools</h3>
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        
+                        <!-- Feature Tabs -->
+                        <div class="feature-tabs">
+                            <div class="tab active" data-tab="link-checker">
+                                <i class="fas fa-link"></i> Link Checker
+                            </div>
+                            <div class="tab" data-tab="text-checker">
+                                <i class="fas fa-font"></i> Text Analysis
+                            </div>
+                            <div class="tab" data-tab="whatsapp-checker">
+                                <i class="fab fa-whatsapp"></i> WhatsApp Forward
+                            </div>
+                            <div class="tab" data-tab="source-tracer">
+                                <i class="fas fa-search-location"></i> Source Tracer
+                            </div>
+                        </div>
+                        
+                        <!-- Link Checker -->
+                        <div class="feature-content active" id="link-checker">
+                            <div class="input-group">
+                                <label for="news-link"><i class="fas fa-globe"></i> Enter News Article URL</label>
+                                <input type="url" id="news-link" placeholder="https://example.com/news-article">
+                            </div>
+                            <div class="input-group">
+                                <label for="language-select"><i class="fas fa-language"></i> Select Language</label>
+                                <select id="language-select">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="ar">Arabic</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="check-link-btn">
+                                <i class="fas fa-search"></i> Check Authenticity
+                            </button>
+                            
+                            <!-- Results -->
+                            <div class="results" id="link-results">
+                                <div class="result-header">
+                                    <i class="fas fa-shield-alt reliable"></i>
+                                    <h3>Reliability: <span class="reliable">Mostly Reliable</span></h3>
+                                </div>
+                                <p>Our analysis indicates this source has a good track record for factual reporting.</p>
+                                
+                                <div class="confidence-meter">
+                                    <div class="confidence-level confidence-high"></div>
+                                </div>
+                                <p>Confidence: 85%</p>
+                                
+                                <div class="source-info">
+                                    <h4>Source Analysis:</h4>
+                                    <ul class="summary-points">
+                                        <li>Domain registered for 8 years</li>
+                                        <li>No history of spreading misinformation</li>
+                                        <li>Transparent about corrections policy</li>
+                                        <li>Cited by reputable fact-checking organizations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Text Analysis -->
+                        <div class="feature-content" id="text-checker">
+                            <div class="input-group">
+                                <label for="news-text"><i class="fas fa-align-left"></i> Paste News Text to Analyze</label>
+                                <textarea id="news-text" placeholder="Paste the text you want to verify here..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="text-language"><i class="fas fa-language"></i> Select Language</label>
+                                <select id="text-language">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="ar">Arabic</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="check-text-btn">
+                                <i class="fas fa-search"></i> Analyze Text
+                            </button>
+                            
+                            <!-- Results -->
+                            <div class="results" id="text-results">
+                                <div class="result-header">
+                                    <i class="fas fa-exclamation-triangle mixed"></i>
+                                    <h3>Reliability: <span class="mixed">Questionable</span></h3>
+                                </div>
+                                <p>This text contains several markers commonly found in misinformation.</p>
+                                
+                                <div class="confidence-meter">
+                                    <div class="confidence-level confidence-medium"></div>
+                                </div>
+                                <p>Confidence: 60%</p>
+                                
+                                <div class="source-info">
+                                    <h4>Analysis Details:</h4>
+                                    <ul class="summary-points">
+                                        <li>Emotional language detected (high)</li>
+                                        <li>Lack of verifiable sources</li>
+                                        <li>Contains common misinformation patterns</li>
+                                        <li>Similar content flagged by fact-checkers</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp Forward Checker -->
+                        <div class="feature-content" id="whatsapp-checker">
+                            <div class="input-group">
+                                <label for="whatsapp-text"><i class="fab fa-whatsapp"></i> Paste WhatsApp Forward Message</label>
+                                <textarea id="whatsapp-text" placeholder="Paste the forwarded message here..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" id="check-whatsapp-btn">
+                                <i class="fas fa-search"></i> Check Forward
+                            </button>
+                            
+                            <!-- Results -->
+                            <div class="results" id="whatsapp-results">
+                                <div class="result-header">
+                                    <i class="fas fa-times-circle unreliable"></i>
+                                    <h3>Reliability: <span class="unreliable">False</span></h3>
+                                </div>
+                                <p>This message has been identified as misinformation by multiple fact-checking organizations.</p>
+                                
+                                <div class="confidence-meter">
+                                    <div class="confidence-level confidence-low"></div>
+                                </div>
+                                <p>Confidence: 92%</p>
+                                
+                                <div class="source-info">
+                                    <h4>Fact-Check Details:</h4>
+                                    <ul class="summary-points">
+                                        <li>Debunked by Snopes, FactCheck.org, and Reuters</li>
+                                        <li>Original source identified as satire website</li>
+                                        <li>Contains manipulated images</li>
+                                        <li>First appeared in 2018 and continues to circulate</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Source Tracer -->
+                        <div class="feature-content" id="source-tracer">
+                            <div class="input-group">
+                                <label for="source-url"><i class="fas fa-search-location"></i> Enter Source URL to Trace</label>
+                                <input type="url" id="source-url" placeholder="https://example-news-site.com">
+                            </div>
+                            <button class="btn btn-primary" id="trace-source-btn">
+                                <i class="fas fa-search"></i> Trace Source
+                            </button>
+                            
+                            <!-- Results -->
+                            <div class="results" id="source-results">
+                                <div class="result-header">
+                                    <i class="fas fa-info-circle mixed"></i>
+                                    <h3>Source Credibility: <span class="mixed">Mixed</span></h3>
+                                </div>
+                                <p>This source has both reliable and questionable content.</p>
+                                
+                                <div class="confidence-meter">
+                                    <div class="confidence-level confidence-medium"></div>
+                                </div>
+                                <p>Credibility Score: 65/100</p>
+                                
+                                <div class="source-info">
+                                    <h4>Source Analysis:</h4>
+                                    <ul class="summary-points">
+                                        <li>Founded: 2015</li>
+                                        <li>Ownership: Private media group</li>
+                                        <li>Bias: Center-left with occasional partisan content</li>
+                                        <li>Factual reporting: Generally factual but sometimes uses emotional framing</li>
+                                        <li>Corrections policy: Limited transparency</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Stats Card -->
+                    <div class="stats-card">
+                        <h3><i class="fas fa-chart-line"></i> Your Stats</h3>
+                        <div class="stat-item">
+                            <span>Articles Checked:</span>
+                            <span class="stat-value">47</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>False Claims Detected:</span>
+                            <span class="stat-value">18</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Time Saved:</span>
+                            <span class="stat-value">5.2 hours</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Accuracy Rate:</span>
+                            <span class="stat-value">94%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Link Checked</h4>
+                                    <p>news.example.com/article</p>
+                                    <p>2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Article Summarized</h4>
+                                    <p>Climate Policy Analysis</p>
+                                    <p>5 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-share-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>WhatsApp Forward Checked</h4>
+                                    <p>Health claim verified</p>
+                                    <p>Yesterday</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Tips -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Verification Tips</h3>
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="tips-list">
+                            <div class="tip-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Check the source domain age</span>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Look for author credentials</span>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Verify with multiple sources</span>
+                            </div>
+                            <div class="tip-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Check date of publication</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h4>TRUSCAN</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Our Mission</a></li>
+                            <li><a href="#">Team</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Tools</h4>
+                        <ul>
+                            <li><a href="#">Link Checker</a></li>
+                            <li><a href="#">Text Analysis</a></li>
+                            <li><a href="#">Source Tracer</a></li>
+                            <li><a href="#">API Access</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Fact-Checking Guide</a></li>
+                            <li><a href="#">Media Literacy</a></li>
+                            <li><a href="#">Research Papers</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 TRUSCAN. All rights reserved. Fighting misinformation one fact at a time.
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Your custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
